@@ -1,6 +1,6 @@
 # Bank Management System
 
-A small command-line bank account in C. I wrote it in 2024 as a first-year learning project to practise file handling, input checking and program structure. It manages one account, protected by a PIN, and keeps the balance in a text file between runs.
+A small command-line bank account in C. It was built in 2024 as a first-year **team project** by [zena-learngithub](https://github.com/zena-learngithub) and me, Omer Kamal, to practise file handling, input checking and program structure. It manages one account, protected by a PIN, and keeps the balance in a text file between runs. The first version is kept in the history as it was committed.
 
 ## What it does
 
@@ -40,6 +40,15 @@ bank_management_system/
 ├── saved_money.txt              the balance, for example 15000.00
 └── README.md
 ```
+
+## What I changed (2026)
+
+- **Withdraw bug:** the balance file was opened for writing before the balance was checked, so a withdrawal with too little money wiped the stored balance. The balance is now checked first and the file is only rewritten after a successful withdrawal.
+- **Input:** every `scanf` was replaced with length-limited line reading and strict checks, so long input, letters, negative numbers and amounts with more than two decimals are rejected instead of misread.
+- **Correctness:** money is kept in whole cents instead of `float`, every function returns a value, every file is closed, and errors are shown with a clear message.
+- **PIN:** the program exits after 3 wrong PINs and never prints the PIN.
+- **Text:** fixed the typos in the menu and messages ("Diposite", "WrongPIN", "Your have").
+- **Added:** a `.gitignore` for build output and this README.
 
 ## Security notes
 
