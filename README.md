@@ -1,58 +1,58 @@
-# Bank Management System (C Project)
+# Bank Management System
 
-## Project Description
-The Bank Managment System is a simple C program that allows users to Login into their account using the PIN (PIN = 1929). 
-It provides functionalities to Deposite Money, Withdraw Money, Check Balance, and Exit from system.
-The program runs on the command line (CMD) and stores data using files.
+A small command-line bank account in C. I wrote it in 2024 as a first-year learning project to practise file handling, input checking and program structure. It manages one account, protected by a PIN, and keeps the balance in a text file between runs.
 
-##  Features
--  Deposite  
--  Withdraw   
--  Check balance 
--  Store user Account Information such as Password and Saved Amount information in a file for persistence  
+## What it does
 
-## Technologies Used
-- Programming Language: C  
-- IDE: Code::Blocks (or any C compiler like GCC)  
-- Data Storage: File handling (text file)  
+- Deposit money
+- Withdraw money (refused, with the file left unchanged, if the balance is too low)
+- Check the balance
+- Ask for the PIN before every operation, and exit after 3 wrong PINs in one session
 
-## Installation & Compilation
-1️. Clone the Repository
+Amounts are stored in whole cents, so values like 99.50 are never rounded. An amount must be greater than 0 and have at most two decimals.
 
-    git clone https://github.com/zena-learngithub/My_C_projects.git
-    cd My_C_projects/bank_management_system
+## Build and run
 
-2️. Compile the Program
-   Using GCC:
-   gcc main.c -o bank_management
+You need a C compiler such as GCC (MinGW on Windows).
 
-3️. Run the Program
+```
+git clone https://github.com/Omer123tt/bank_management_system.git
+cd bank_management_system
+gcc -Wall -Wextra -std=c11 main.c -o bank
+./bank
+```
 
-./bank_management
+On Windows, run `bank.exe`. The program reads its two data files from the folder it is started in, so run it from the project folder.
 
-## File Structure
+You can also open `bank_management_system.cbp` in Code::Blocks and build it there.
 
+## Test account
+
+The PIN for the test account is **1929** and the starting balance is 15000.00. Change them by editing the two data files.
+
+## Files
+
+```
 bank_management_system/
-│── src/
-│   ├── main.c
-│   ├── bank_management_system.c
-│── README.md
-│── saved_money.txt  (Stores Balance records)
-│── bank_user_data.txt (Stores user password records)
+├── main.c                       the whole program
+├── bank_management_system.cbp   Code::Blocks project file
+├── bank_user_data.txt           the account PIN
+├── saved_money.txt              the balance, for example 15000.00
+└── README.md
+```
 
-##  How to Use
-1. Run the program.
-2. Choose an option from the menu:
-   - '1' to Deposite amount
-   - '2' to Withdraw amount
-   - '3' to Check balance
-   - '4' to Exit
-3. Follow the prompts to enter amount of money.
-4. The data is saved in 'saved_money.txt' for future use.
+## Security notes
 
-##  Contribution
-Contributions are welcome! If you want to improve this project, fork the repository and create a pull request.
+This is a learning project, not a real banking system.
 
-Created by: Omer Kamal (https://github.com/Omer123tt)  
-GitHub Repository: [Bank Management System](https://github.com/Omer123tt/My_C_projects/bank_management_system)  
+- The PIN is stored in plain text in `bank_user_data.txt`, and the balance in a plain file anyone with access to the folder can edit.
+- The PIN is visible on screen while you type it.
+- A real system would store only a salted hash of the PIN (for example with Argon2 or bcrypt), keep secrets and balances out of plain files, and record every transaction.
 
+What the program does to stay safe within those limits:
+
+- All input is read with a fixed length limit, so long input cannot overflow a buffer.
+- Every input is checked before use; letters, negative numbers and amounts with more than two decimals are rejected.
+- After 3 wrong PINs the program exits.
+- The PIN is never printed, and it is compared in a way that does not stop early at the first wrong digit.
+- The balance file is only rewritten after a withdrawal has been checked, and the in-memory balance only changes if the file was saved.
